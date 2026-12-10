@@ -1,4 +1,3 @@
-
 import carrinho
 import estoque
 
@@ -12,25 +11,31 @@ def menu():
     print("0 - Sair")
 
 def adicionar_carrinho():
+def adicionar_carrinho():
     if len(estoque.produtos) == 0:
         print("Não há produtos cadastrados")
-    else:
-        nome_produto = input("Digite o nome do produto que deseja adicionar ao carrinho: ").strip().lower()
-        for produto in estoque.produtos:
-            if nome_produto == produto['nome']:
-                quantidade = estoque.solicitar_quantidade(f"Digite a quantidade do produto {produto['nome']} que deseja adicionar ao carrinho: ")
-                if quantidade > produto['quantidade']:
-                    print(f"Quantidade indisponível. O estoque possui apenas {produto['quantidade']} unidades do produto {produto['nome']}.")
-                    continue
-            else:
-                print("Produto não encontrado.")
+        return
+
+    nome_produto = input("Digite o nome do produto que deseja adicionar ao carrinho: ").strip().lower()
+
+    for produto in estoque.produtos:
+        if nome_produto == produto['nome']:
+            quantidade = estoque.solicitar_quantidade(
+                f"Digite a quantidade do produto {produto['nome']} que deseja adicionar ao carrinho: "
+            )
+            if quantidade > produto['quantidade']:
+                print(f"Quantidade indisponível. O estoque possui apenas {produto['quantidade']} unidades do produto {produto['nome']}.")
                 return
-    produtos_carrinho = {
-        "nome": produto['nome'],
-        "preço": produto['preco'],
-        "quantidade": quantidade,
-    }
-    carrinho.carrinho.append(produtos_carrinho)
+
+            carrinho.carrinho.append({
+                "nome": produto['nome'],
+                "preco": produto['preco'],
+                "quantidade": quantidade,
+            })
+            print("Produto adicionado ao carrinho!")
+            return
+
+    print("Produto não encontrado.")
 
 def visualizar_carrinho():
     if len(carrinho.carrinho) == 0:

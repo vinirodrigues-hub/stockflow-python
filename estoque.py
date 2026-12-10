@@ -22,7 +22,7 @@ def solicitar_float(mensagem):
         try:
             return float(input(mensagem))
         except ValueError:
-            print("Entrada inválida. Por favor, digite um número válido.")
+            print("Entrada inválida. Por favor, digite um número válido e com ponto decimal.")
 
 def solicitar_quantidade(mensagem):
     while True:
@@ -82,6 +82,7 @@ def registro_entrada():
         for produto in produtos:
             quantidade_entrada = solicitar_quantidade(f"Digite quantos produtos entraram no estoque do produto {produto['nome']}: ")
             produto['quantidade'] += quantidade_entrada      
+
 def registro_saida():
      if len(produtos) == 0:
                 print("Não há produtos cadastrados")
@@ -139,4 +140,3 @@ def main():
        else:
            print("Opção inválida!")
 
-main()

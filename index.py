@@ -12,7 +12,7 @@ def menu():
 def main():
     while True:
         menu()
-        opcao = input("Como deseja prosseguir?")
+        opcao = input("Como deseja prosseguir? ")
         if opcao == "1":
             cliente.main()
         elif opcao == "2":

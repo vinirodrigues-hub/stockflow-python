@@ -64,10 +64,8 @@ A utilização segue o seguinte fluxo:
 
 1. **Gerenciar clientes:** acesse as funcionalidades de cadastro e consulta de clientes.
 2. **Gerenciar estoque:** consulte os produtos disponíveis e utilize as opções de gerenciamento.
-3. **Acessar o carrinho:** adicione ou remova produtos para organizar uma compra.
-4. **Finalizar a compra:** realize o processo de compra utilizando os produtos adicionados ao carrinho.
 
-**Observação:** a movimentação de saída dos produtos no estoque ainda precisa ser realizada manualmente após uma compra.
+**Observação:** Para executar a área do cliente, é necessário que execute a área do estoque e cadastre os produtos.
 
 ## Possíveis melhorias
 

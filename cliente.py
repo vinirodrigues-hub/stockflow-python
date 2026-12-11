@@ -1,5 +1,6 @@
 import carrinho
 import estoque
+import time
 
 def menu():
     print("========== LOJA VIRTUAL ==========")
@@ -11,13 +12,10 @@ def menu():
     print("0 - Sair")
 
 def adicionar_carrinho():
-def adicionar_carrinho():
     if len(estoque.produtos) == 0:
         print("Não há produtos cadastrados")
         return
-
     nome_produto = input("Digite o nome do produto que deseja adicionar ao carrinho: ").strip().lower()
-
     for produto in estoque.produtos:
         if nome_produto == produto['nome']:
             quantidade = estoque.solicitar_quantidade(
@@ -26,7 +24,6 @@ def adicionar_carrinho():
             if quantidade > produto['quantidade']:
                 print(f"Quantidade indisponível. O estoque possui apenas {produto['quantidade']} unidades do produto {produto['nome']}.")
                 return
-
             carrinho.carrinho.append({
                 "nome": produto['nome'],
                 "preco": produto['preco'],
@@ -34,7 +31,6 @@ def adicionar_carrinho():
             })
             print("Produto adicionado ao carrinho!")
             return
-
     print("Produto não encontrado.")
 
 def visualizar_carrinho():
@@ -59,6 +55,8 @@ def main():
         elif opcao == "5":
             carrinho.finalizar_compra()
         elif opcao == "0":
+            print("Saindo...")
+            time.sleep(1.5)
             break
         else:
             print("Opção inválida!")

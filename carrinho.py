@@ -7,13 +7,13 @@ def menu():
     print("========== CARRINHO ===========")
     for produtos_carrinho in carrinho:
         print(f"Nome: {produtos_carrinho['nome']}")
-        print(f"Preço: {produtos_carrinho['preço']}")
+        print(f"Preço: {produtos_carrinho['preco']}")
         print(f"Quantidade: {produtos_carrinho['quantidade']}")
     print("1 - Finalizar compra")
     print("0 - Voltar as compras")
 
 def finalizar_compra():
-    if len(carrinho.carrinho) == 0:
+    if len(carrinho) == 0:
         print("O carrinho está vazio. Não é possível finalizar a compra.")
     else:
         print("1 - Cartão de crédito")
@@ -23,22 +23,22 @@ def finalizar_compra():
         while True:
 
             if pagamento == "1":
-                cartao_de_credito = estoque.solicitar_inteiro("Digite a senha do seu cartão: ")
-                if len(cartao_de_credito) > 6 or len(cartao_de_credito) < 4:
+                senha = input("Digite a senha fictícia do cartão: ").strip()
+                if not senha.isdigit() or len(senha) < 4 or len(senha) > 6:
                     print("A senha deve conter entre 4 e 6 dígitos.")
                 else:
                     print("Confirmando pagamento...")
                     time.sleep(1.5)
-                    print("Pagamento confirmado! Obrigado pela confiança :)")
+                    print("Pagamento confirmado!")
                     break
             elif pagamento == "2":
-                cartao_de_debito = estoque.solicitar_inteiro("Digite a senha do seu cartão: ")
-                if len(cartao_de_debito) > 6 or len(cartao_de_debito) < 4:
+               senha = input("Digite a senha fictícia do cartão: ").strip()
+               if not senha.isdigit() or len(senha) < 4 or len(senha) > 6:
                     print("A senha deve conter entre 4 e 6 dígitos.")
-                else:
+               else:
                     print("Confirmando pagamento...")
                     time.sleep(1.5)
-                    print("Pagamento confirmado! Obrigado pela confiança :)")
+                    print("Pagamento confirmado!")
                     break
             elif pagamento == "3":
                 print("Confirmando pagamento...")

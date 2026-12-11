@@ -68,12 +68,14 @@ A utilização segue o seguinte fluxo:
 4. **Finalizar a compra:** realize o processo de compra utilizando os produtos adicionados ao carrinho.
 
 **Observação:** a movimentação de saída dos produtos no estoque ainda precisa ser realizada manualmente após uma compra.
+
 ## Possíveis melhorias
 
 O StockFlow ainda possui funcionalidades que podem ser aprimoradas em futuras versões:
 
 - **Automatização da movimentação de estoque:** implementar a entrada e saída automática de produtos. Atualmente, quando um cliente realiza uma compra, a baixa dos produtos no estoque precisa ser feita manualmente.
 - **Cálculo do valor total da compra:** adicionar o cálculo e a exibição do preço total dos produtos ao finalizar uma compra, funcionalidade que ainda não está implementada.
+- **Produtos pré-cadastrados:** implementar uma lista de produtos iniciais no sistema, permitindo que o usuário acesse a área do cliente e realize compras sem precisar cadastrar os produtos manualmente a cada execução.
 
 ## Objetivo
 
